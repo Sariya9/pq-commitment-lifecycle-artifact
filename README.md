@@ -2,8 +2,8 @@
 
 Evidence for the paper *Persistent Post-Quantum TLS Commitments across Failed
 and Overlapping Handshakes* (Nazmus Salehin Sammo, Sariya Akhter Lura, Raza
-Nowrozy and Savitri Bevinakoppa, Melbourne Institute of Technology), submitted
-to ICETE 2027.
+Nowrozy and Savitri Bevinakoppa, Melbourne Institute of Technology), accepted
+for ICETE 2027.
 
 The paper studies the client-side commitment cache of the IETF draft
 [PQC Continuity](https://datatracker.ietf.org/doc/draft-sheffer-tls-pqc-continuity/)
@@ -48,6 +48,7 @@ host is contacted.
 | Six-case overlap run | `current/experiments/overlap_state/overlap_state.c` | `fresh/overlap-runtime/run.stdout.log` |
 | Policy-consumption probes | `current/experiments/overlap_state/policy_consumption.c` | `review/policy-consumption/run.stdout.log` |
 | Symbolic cache results, 15 queries | `current/model/cache_transaction/*.spthy` | `fresh/tamarin/*/result.json` |
+| Smaller-bound Tamarin runs of the overlap model | `additions/2026-12-23/verification-runs/2026-12-17-overlap-smaller-bound/*.spthy` | `additions/2026-12-23/verification-runs/2026-12-17-overlap-smaller-bound/results*.json` |
 
 ## Layout
 
@@ -60,12 +61,14 @@ host is contacted.
   (the draft, RFCs, the tracker issue and pull request, OpenSSL source and
   documentation), with URLs and hashes in its `manifest.json`.
 - `source-comparators/` lists other compared sources by URL and hash only.
+- `additions/2026-12-23/` holds the smaller-bound Tamarin runs of December 2026
+  and the earlier development runs. See its `README.md`.
 
 `README.txt`, `EVIDENCE_INDEX.json` and `MANIFEST.json` are the original
 bundle records. `MANIFEST.json` lists the SHA-256 of every original file; this
 `README.md` was added for the repository and is not listed in it.
 
-## Independent check
+## Check on a second machine
 
 On 12 November 2026 the bundle was checked on a second machine (macOS, Python
 3.13, OpenSSL 3.6.3). All manifest hashes verified. The finite explorers, the
@@ -73,6 +76,22 @@ lifecycle checks and the offer control reproduced the recorded states, verdicts
 and traces exactly, and the three OpenSSL harnesses produced output identical
 to the recorded logs. Tamarin was not installed on that machine, so the 15
 symbolic results were compared with the recorded logs only.
+
+## Corrections, 23 December 2026
+
+- `README.txt` and `EVIDENCE_INDEX.json` say the central evidence is shared
+  with the authors' unpublished journal manuscript. That was true when the
+  bundle was made and is no longer. Earlier drafts of that manuscript shared
+  the bounded serial cache model, the finite-state withdrawal results and the
+  six-case OpenSSL overlap experiment. The manuscript now treats a different
+  question, and the overlap evidence reported in the paper is no longer part of
+  it. Section VII of the paper describes what the two studies still share.
+- `current/model/overlap_policy/README.md` says the bundle includes the
+  incomplete Tamarin records of the overlap model. The 25 October bundle did
+  not. They are now in `additions/2026-12-23/development-runs/`.
+
+The three files are left as they were because `MANIFEST.json` records their
+hashes.
 
 ## Notes
 

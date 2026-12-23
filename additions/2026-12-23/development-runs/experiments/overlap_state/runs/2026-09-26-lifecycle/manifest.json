@@ -1,0 +1,60 @@
+{
+  "source_sha256": "f5fa622dc17a5d9e377a569ad76ef78a295da11d202fcf01e5ac23dfe1e4a01f",
+  "fixtures": {
+    "server.key": "dfab01cea9d6ffce405ef9cb4e1753e3507ab611477473361660ac589c021587",
+    "ca.crt": "275b14580cdbcdcc7ee357c50b355c22d784a90d75b74bb4b7a6b1074f00a07f",
+    "server.crt": "bf1b5f39b497d97d1d2796768b3e14120ba6225ae7da2ade3b02c66bc21c9f54"
+  },
+  "compile_command": [
+    "/usr/bin/cc",
+    "-std=c11",
+    "-O1",
+    "-Wall",
+    "-Wextra",
+    "-o",
+    "/Users/sammo/Downloads/Research/thesis_pqc_tls/pq_auth_negotiation/experiments/overlap_state/runs/2026-09-26-lifecycle/overlap_state",
+    "/Users/sammo/Downloads/Research/thesis_pqc_tls/pq_auth_negotiation/experiments/overlap_state/runs/2026-09-26-lifecycle/overlap_state.c",
+    "-I/opt/homebrew/opt/openssl@3.6/include",
+    "-L/opt/homebrew/opt/openssl@3.6/lib",
+    "-Wl,-rpath,/opt/homebrew/opt/openssl@3.6/lib",
+    "-lssl",
+    "-lcrypto"
+  ],
+  "run_command": [
+    "/Users/sammo/Downloads/Research/thesis_pqc_tls/pq_auth_negotiation/experiments/overlap_state/runs/2026-09-26-lifecycle/overlap_state",
+    "/Users/sammo/Downloads/Research/thesis_pqc_tls/pq_auth_negotiation/experiments/overlap_state/runs/2026-09-26-lifecycle/fixtures/server.crt",
+    "/Users/sammo/Downloads/Research/thesis_pqc_tls/pq_auth_negotiation/experiments/overlap_state/runs/2026-09-26-lifecycle/fixtures/server.key",
+    "/Users/sammo/Downloads/Research/thesis_pqc_tls/pq_auth_negotiation/experiments/overlap_state/runs/2026-09-26-lifecycle/fixtures/ca.crt"
+  ],
+  "platform": "macOS-27.0-arm64-arm-64bit-Mach-O",
+  "expected": [
+    {
+      "preserve": 86400,
+      "restore": 0
+    },
+    {
+      "preserve": 0,
+      "restore": 0
+    },
+    {
+      "preserve": 0,
+      "restore": 0
+    },
+    {
+      "preserve": 0,
+      "restore": 86400
+    },
+    {
+      "preserve": 86400,
+      "restore": 86400
+    },
+    {
+      "preserve": 0,
+      "restore": 0
+    }
+  ],
+  "running_stage": "run",
+  "compile_exit": 0,
+  "elapsed_s": 0.994,
+  "run_exit": 0
+}

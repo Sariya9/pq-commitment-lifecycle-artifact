@@ -1,0 +1,1 @@
+/opt/homebrew/bin/tamarin-prover -D=SPLIT_POLICY --prove=checked_then_commit_then_classical --heuristic=I /Users/sammo/Downloads/Research/pq_auth_negotiation/verification_runs/2026-12-17-overlap-smaller-bound/runs/split/checked_then_commit_then_classical/overlap_small.spthy +RTS -N2 -M6G -RTS

@@ -1,0 +1,47 @@
+{
+  "source_sha256": "e66b7cd5383fa45de5461ba2a9a8197371b83d6583711e03ab5895bb2a601e54",
+  "compile_command": [
+    "cc",
+    "-std=c11",
+    "-O1",
+    "-Wall",
+    "-Wextra",
+    "-o",
+    "/Users/sammo/Downloads/Research/thesis_pqc_tls/pq_auth_negotiation/experiments/finished_state/runs/2026-09-10/finished_state",
+    "/Users/sammo/Downloads/Research/thesis_pqc_tls/pq_auth_negotiation/experiments/finished_state/runs/2026-09-10/source.c",
+    "-I/opt/homebrew/opt/openssl@3.6/include",
+    "-L/opt/homebrew/opt/openssl@3.6/lib",
+    "-Wl,-rpath,/opt/homebrew/opt/openssl@3.6/lib",
+    "-lssl",
+    "-lcrypto"
+  ],
+  "run_command": [
+    "/Users/sammo/Downloads/Research/thesis_pqc_tls/pq_auth_negotiation/experiments/finished_state/runs/2026-09-10/finished_state"
+  ],
+  "cwd": "/Users/sammo/Downloads/Research/thesis_pqc_tls/pq_auth_negotiation/experiments/finished_state",
+  "expected_cache": [
+    [
+      86400,
+      86400,
+      86400
+    ],
+    [
+      0,
+      86400,
+      86400
+    ],
+    [
+      0,
+      0,
+      86400
+    ],
+    [
+      0,
+      0,
+      0
+    ]
+  ],
+  "compile_exit": 0,
+  "run_exit": 0,
+  "binary_sha256": "4362d958e7237a9088e79794a5177fe89c50140e3c2eae7a8cc21a112105fdd9"
+}

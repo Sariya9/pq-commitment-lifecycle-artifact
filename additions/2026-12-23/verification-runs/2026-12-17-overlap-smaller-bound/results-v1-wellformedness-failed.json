@@ -1,0 +1,26 @@
+[
+  {
+    "case": "atomic",
+    "query": "acceptance_time_policy",
+    "status": "TIMEOUT",
+    "verdict": null,
+    "steps": null,
+    "elapsed_s": 600.157
+  },
+  {
+    "case": "atomic",
+    "query": "start_time_policy",
+    "status": "WELLFORMEDNESS_ERROR",
+    "verdict": "VERIFIED",
+    "steps": 9321,
+    "elapsed_s": 281.42
+  },
+  {
+    "case": "atomic",
+    "query": "abort_does_not_erase",
+    "status": "WELLFORMEDNESS_ERROR",
+    "verdict": "VERIFIED",
+    "steps": 2,
+    "elapsed_s": 0.981
+  }
+]

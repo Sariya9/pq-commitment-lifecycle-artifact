@@ -1,0 +1,13 @@
+{
+  "source_sha256": "832e1e6b43acde5dfd611003be191369662877064731d764ba03323888a4b163",
+  "command": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "/Users/sammo/Downloads/Research/thesis_pqc_tls/pq_auth_negotiation/model/overlap_policy/runs/2026-09-26-lifecycle/lifecycle_check.py",
+    "--self-test",
+    "--out",
+    "/Users/sammo/Downloads/Research/thesis_pqc_tls/pq_auth_negotiation/model/overlap_policy/runs/2026-09-26-lifecycle/results.json"
+  ],
+  "returncode": 0,
+  "python": "3.14.5 (main, May 10 2026, 10:21:34) [Clang 21.0.0 (clang-2100.0.123.102)]",
+  "elapsed_s": 0.07
+}

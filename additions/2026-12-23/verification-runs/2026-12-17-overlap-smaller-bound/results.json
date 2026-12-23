@@ -1,0 +1,50 @@
+[
+  {
+    "case": "atomic",
+    "query": "acceptance_time_policy",
+    "status": "OK",
+    "verdict": "VERIFIED",
+    "steps": 1968,
+    "elapsed_s": 59.681
+  },
+  {
+    "case": "atomic",
+    "query": "start_time_policy",
+    "status": "OK",
+    "verdict": "VERIFIED",
+    "steps": 596,
+    "elapsed_s": 17.41
+  },
+  {
+    "case": "atomic",
+    "query": "full_acceptance_reachable",
+    "status": "OK",
+    "verdict": "VERIFIED",
+    "steps": 16,
+    "elapsed_s": 42.815
+  },
+  {
+    "case": "restore",
+    "query": "acceptance_time_policy",
+    "status": "OK",
+    "verdict": "VERIFIED",
+    "steps": 1968,
+    "elapsed_s": 60.722
+  },
+  {
+    "case": "restore",
+    "query": "abort_erases_other_connection",
+    "status": "OK",
+    "verdict": "VERIFIED",
+    "steps": 18,
+    "elapsed_s": 91.348
+  },
+  {
+    "case": "split",
+    "query": "checked_then_commit_then_classical",
+    "status": "OK",
+    "verdict": "VERIFIED",
+    "steps": 25,
+    "elapsed_s": 46.747
+  }
+]

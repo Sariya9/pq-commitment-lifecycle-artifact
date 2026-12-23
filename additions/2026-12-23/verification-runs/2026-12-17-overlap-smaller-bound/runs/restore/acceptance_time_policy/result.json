@@ -1,0 +1,34 @@
+{
+  "source": "/Users/sammo/Downloads/Research/pq_auth_negotiation/verification_runs/2026-12-17-overlap-smaller-bound/overlap_small.spthy",
+  "sha256": "d3db831832a7c66965dcdec0a4c3a4cbb4c58e030ab4a7431f9f82a9162c9cf1",
+  "command": [
+    "/opt/homebrew/bin/tamarin-prover",
+    "-D=ATOMIC_POLICY",
+    "-D=RESTORE_ON_ABORT",
+    "--prove=acceptance_time_policy",
+    "--heuristic=I",
+    "/Users/sammo/Downloads/Research/pq_auth_negotiation/verification_runs/2026-12-17-overlap-smaller-bound/runs/restore/acceptance_time_policy/overlap_small.spthy",
+    "+RTS",
+    "-N2",
+    "-M6G",
+    "-RTS"
+  ],
+  "flags": [
+    "ATOMIC_POLICY",
+    "RESTORE_ON_ABORT"
+  ],
+  "heuristic": "I",
+  "timeout_s": 600,
+  "parse_only": false,
+  "tool_sha256": "d6e6d38366501f51c2b417dab9fd1dbb1ac43f4b4dd701d9c152e3f7a2f1188f",
+  "status": "OK",
+  "returncode": 0,
+  "elapsed_s": 60.722,
+  "results": [
+    {
+      "query": "acceptance_time_policy",
+      "verdict": "VERIFIED",
+      "steps": 1968
+    }
+  ]
+}

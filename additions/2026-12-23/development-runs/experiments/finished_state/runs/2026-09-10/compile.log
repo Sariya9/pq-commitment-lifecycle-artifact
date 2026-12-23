@@ -1,0 +1,169 @@
+/Users/sammo/Downloads/Research/thesis_pqc_tls/pq_auth_negotiation/experiments/finished_state/runs/2026-09-10/source.c:273:9: warning: variable 'n' is used uninitialized whenever '||' condition is true [-Wsometimes-uninitialized]
+  273 |     if (ctx == NULL
+      |         ^~~~~~~~~~~
+  274 |         || EVP_DecryptInit_ex(ctx, EVP_aes_128_gcm(), NULL, NULL, NULL) != 1
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  275 |         || EVP_CIPHER_CTX_ctrl(ctx, EVP_CTRL_GCM_SET_IVLEN,
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  276 |                                sizeof(nonce), NULL) != 1
+      |                                ~~~~~~~~~~~~~~~~~~~~~~~~~
+  277 |         || EVP_DecryptInit_ex(ctx, NULL, NULL, run->server_handshake_key,
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  278 |                               nonce) != 1
+      |                               ~~~~~~~~~~~
+/Users/sammo/Downloads/Research/thesis_pqc_tls/pq_auth_negotiation/experiments/finished_state/runs/2026-09-10/source.c:285:13: note: uninitialized use occurs here
+  285 |     total = n;
+      |             ^
+/Users/sammo/Downloads/Research/thesis_pqc_tls/pq_auth_negotiation/experiments/finished_state/runs/2026-09-10/source.c:273:9: note: remove the '||' if its condition is always false
+  273 |     if (ctx == NULL
+      |         ^~~~~~~~~~~
+  274 |         || EVP_DecryptInit_ex(ctx, EVP_aes_128_gcm(), NULL, NULL, NULL) != 1
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  275 |         || EVP_CIPHER_CTX_ctrl(ctx, EVP_CTRL_GCM_SET_IVLEN,
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  276 |                                sizeof(nonce), NULL) != 1
+      |                                ~~~~~~~~~~~~~~~~~~~~~~~~~
+  277 |         || EVP_DecryptInit_ex(ctx, NULL, NULL, run->server_handshake_key,
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  278 |                               nonce) != 1
+      |                               ~~~~~~~~~~~
+  279 |         || EVP_DecryptUpdate(ctx, NULL, &n, header, 5) != 1
+      |         ~~
+/Users/sammo/Downloads/Research/thesis_pqc_tls/pq_auth_negotiation/experiments/finished_state/runs/2026-09-10/source.c:273:9: warning: variable 'n' is used uninitialized whenever '||' condition is true [-Wsometimes-uninitialized]
+  273 |     if (ctx == NULL
+      |         ^~~~~~~~~~~
+  274 |         || EVP_DecryptInit_ex(ctx, EVP_aes_128_gcm(), NULL, NULL, NULL) != 1
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  275 |         || EVP_CIPHER_CTX_ctrl(ctx, EVP_CTRL_GCM_SET_IVLEN,
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  276 |                                sizeof(nonce), NULL) != 1
+      |                                ~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/sammo/Downloads/Research/thesis_pqc_tls/pq_auth_negotiation/experiments/finished_state/runs/2026-09-10/source.c:285:13: note: uninitialized use occurs here
+  285 |     total = n;
+      |             ^
+/Users/sammo/Downloads/Research/thesis_pqc_tls/pq_auth_negotiation/experiments/finished_state/runs/2026-09-10/source.c:273:9: note: remove the '||' if its condition is always false
+  273 |     if (ctx == NULL
+      |         ^~~~~~~~~~~
+  274 |         || EVP_DecryptInit_ex(ctx, EVP_aes_128_gcm(), NULL, NULL, NULL) != 1
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  275 |         || EVP_CIPHER_CTX_ctrl(ctx, EVP_CTRL_GCM_SET_IVLEN,
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  276 |                                sizeof(nonce), NULL) != 1
+      |                                ~~~~~~~~~~~~~~~~~~~~~~~~~
+  277 |         || EVP_DecryptInit_ex(ctx, NULL, NULL, run->server_handshake_key,
+      |         ~~
+/Users/sammo/Downloads/Research/thesis_pqc_tls/pq_auth_negotiation/experiments/finished_state/runs/2026-09-10/source.c:273:9: warning: variable 'n' is used uninitialized whenever '||' condition is true [-Wsometimes-uninitialized]
+  273 |     if (ctx == NULL
+      |         ^~~~~~~~~~~
+  274 |         || EVP_DecryptInit_ex(ctx, EVP_aes_128_gcm(), NULL, NULL, NULL) != 1
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/sammo/Downloads/Research/thesis_pqc_tls/pq_auth_negotiation/experiments/finished_state/runs/2026-09-10/source.c:285:13: note: uninitialized use occurs here
+  285 |     total = n;
+      |             ^
+/Users/sammo/Downloads/Research/thesis_pqc_tls/pq_auth_negotiation/experiments/finished_state/runs/2026-09-10/source.c:273:9: note: remove the '||' if its condition is always false
+  273 |     if (ctx == NULL
+      |         ^~~~~~~~~~~
+  274 |         || EVP_DecryptInit_ex(ctx, EVP_aes_128_gcm(), NULL, NULL, NULL) != 1
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  275 |         || EVP_CIPHER_CTX_ctrl(ctx, EVP_CTRL_GCM_SET_IVLEN,
+      |         ~~
+/Users/sammo/Downloads/Research/thesis_pqc_tls/pq_auth_negotiation/experiments/finished_state/runs/2026-09-10/source.c:273:9: warning: variable 'n' is used uninitialized whenever '||' condition is true [-Wsometimes-uninitialized]
+  273 |     if (ctx == NULL
+      |         ^~~~~~~~~~~
+/Users/sammo/Downloads/Research/thesis_pqc_tls/pq_auth_negotiation/experiments/finished_state/runs/2026-09-10/source.c:285:13: note: uninitialized use occurs here
+  285 |     total = n;
+      |             ^
+/Users/sammo/Downloads/Research/thesis_pqc_tls/pq_auth_negotiation/experiments/finished_state/runs/2026-09-10/source.c:273:9: note: remove the '||' if its condition is always false
+  273 |     if (ctx == NULL
+      |         ^~~~~~~~~~~
+  274 |         || EVP_DecryptInit_ex(ctx, EVP_aes_128_gcm(), NULL, NULL, NULL) != 1
+      |         ~~
+/Users/sammo/Downloads/Research/thesis_pqc_tls/pq_auth_negotiation/experiments/finished_state/runs/2026-09-10/source.c:268:10: note: initialize the variable 'n' to silence this warning
+  268 |     int n;
+      |          ^
+      |           = 0
+/Users/sammo/Downloads/Research/thesis_pqc_tls/pq_auth_negotiation/experiments/finished_state/runs/2026-09-10/source.c:304:9: warning: variable 'n' is used uninitialized whenever '||' condition is true [-Wsometimes-uninitialized]
+  304 |     if (ctx == NULL
+      |         ^~~~~~~~~~~
+  305 |         || EVP_EncryptInit_ex(ctx, EVP_aes_128_gcm(), NULL, NULL, NULL) != 1
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  306 |         || EVP_CIPHER_CTX_ctrl(ctx, EVP_CTRL_GCM_SET_IVLEN,
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  307 |                                sizeof(nonce), NULL) != 1
+      |                                ~~~~~~~~~~~~~~~~~~~~~~~~~
+  308 |         || EVP_EncryptInit_ex(ctx, NULL, NULL, run->server_handshake_key,
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  309 |                               nonce) != 1
+      |                               ~~~~~~~~~~~
+/Users/sammo/Downloads/Research/thesis_pqc_tls/pq_auth_negotiation/experiments/finished_state/runs/2026-09-10/source.c:316:13: note: uninitialized use occurs here
+  316 |     total = n;
+      |             ^
+/Users/sammo/Downloads/Research/thesis_pqc_tls/pq_auth_negotiation/experiments/finished_state/runs/2026-09-10/source.c:304:9: note: remove the '||' if its condition is always false
+  304 |     if (ctx == NULL
+      |         ^~~~~~~~~~~
+  305 |         || EVP_EncryptInit_ex(ctx, EVP_aes_128_gcm(), NULL, NULL, NULL) != 1
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  306 |         || EVP_CIPHER_CTX_ctrl(ctx, EVP_CTRL_GCM_SET_IVLEN,
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  307 |                                sizeof(nonce), NULL) != 1
+      |                                ~~~~~~~~~~~~~~~~~~~~~~~~~
+  308 |         || EVP_EncryptInit_ex(ctx, NULL, NULL, run->server_handshake_key,
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  309 |                               nonce) != 1
+      |                               ~~~~~~~~~~~
+  310 |         || EVP_EncryptUpdate(ctx, NULL, &n, header, 5) != 1
+      |         ~~
+/Users/sammo/Downloads/Research/thesis_pqc_tls/pq_auth_negotiation/experiments/finished_state/runs/2026-09-10/source.c:304:9: warning: variable 'n' is used uninitialized whenever '||' condition is true [-Wsometimes-uninitialized]
+  304 |     if (ctx == NULL
+      |         ^~~~~~~~~~~
+  305 |         || EVP_EncryptInit_ex(ctx, EVP_aes_128_gcm(), NULL, NULL, NULL) != 1
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  306 |         || EVP_CIPHER_CTX_ctrl(ctx, EVP_CTRL_GCM_SET_IVLEN,
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  307 |                                sizeof(nonce), NULL) != 1
+      |                                ~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/sammo/Downloads/Research/thesis_pqc_tls/pq_auth_negotiation/experiments/finished_state/runs/2026-09-10/source.c:316:13: note: uninitialized use occurs here
+  316 |     total = n;
+      |             ^
+/Users/sammo/Downloads/Research/thesis_pqc_tls/pq_auth_negotiation/experiments/finished_state/runs/2026-09-10/source.c:304:9: note: remove the '||' if its condition is always false
+  304 |     if (ctx == NULL
+      |         ^~~~~~~~~~~
+  305 |         || EVP_EncryptInit_ex(ctx, EVP_aes_128_gcm(), NULL, NULL, NULL) != 1
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  306 |         || EVP_CIPHER_CTX_ctrl(ctx, EVP_CTRL_GCM_SET_IVLEN,
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  307 |                                sizeof(nonce), NULL) != 1
+      |                                ~~~~~~~~~~~~~~~~~~~~~~~~~
+  308 |         || EVP_EncryptInit_ex(ctx, NULL, NULL, run->server_handshake_key,
+      |         ~~
+/Users/sammo/Downloads/Research/thesis_pqc_tls/pq_auth_negotiation/experiments/finished_state/runs/2026-09-10/source.c:304:9: warning: variable 'n' is used uninitialized whenever '||' condition is true [-Wsometimes-uninitialized]
+  304 |     if (ctx == NULL
+      |         ^~~~~~~~~~~
+  305 |         || EVP_EncryptInit_ex(ctx, EVP_aes_128_gcm(), NULL, NULL, NULL) != 1
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/sammo/Downloads/Research/thesis_pqc_tls/pq_auth_negotiation/experiments/finished_state/runs/2026-09-10/source.c:316:13: note: uninitialized use occurs here
+  316 |     total = n;
+      |             ^
+/Users/sammo/Downloads/Research/thesis_pqc_tls/pq_auth_negotiation/experiments/finished_state/runs/2026-09-10/source.c:304:9: note: remove the '||' if its condition is always false
+  304 |     if (ctx == NULL
+      |         ^~~~~~~~~~~
+  305 |         || EVP_EncryptInit_ex(ctx, EVP_aes_128_gcm(), NULL, NULL, NULL) != 1
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  306 |         || EVP_CIPHER_CTX_ctrl(ctx, EVP_CTRL_GCM_SET_IVLEN,
+      |         ~~
+/Users/sammo/Downloads/Research/thesis_pqc_tls/pq_auth_negotiation/experiments/finished_state/runs/2026-09-10/source.c:304:9: warning: variable 'n' is used uninitialized whenever '||' condition is true [-Wsometimes-uninitialized]
+  304 |     if (ctx == NULL
+      |         ^~~~~~~~~~~
+/Users/sammo/Downloads/Research/thesis_pqc_tls/pq_auth_negotiation/experiments/finished_state/runs/2026-09-10/source.c:316:13: note: uninitialized use occurs here
+  316 |     total = n;
+      |             ^
+/Users/sammo/Downloads/Research/thesis_pqc_tls/pq_auth_negotiation/experiments/finished_state/runs/2026-09-10/source.c:304:9: note: remove the '||' if its condition is always false
+  304 |     if (ctx == NULL
+      |         ^~~~~~~~~~~
+  305 |         || EVP_EncryptInit_ex(ctx, EVP_aes_128_gcm(), NULL, NULL, NULL) != 1
+      |         ~~
+/Users/sammo/Downloads/Research/thesis_pqc_tls/pq_auth_negotiation/experiments/finished_state/runs/2026-09-10/source.c:300:10: note: initialize the variable 'n' to silence this warning
+  300 |     int n;
+      |          ^
+      |           = 0
+8 warnings generated.

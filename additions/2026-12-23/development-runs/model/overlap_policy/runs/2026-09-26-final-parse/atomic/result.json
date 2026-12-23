@@ -1,0 +1,24 @@
+{
+  "source": "/Users/sammo/Downloads/Research/thesis_pqc_tls/pq_auth_negotiation/model/overlap_policy/overlap_policy.spthy",
+  "sha256": "6b6fe5a25523c521dcf59f021dac82995253b71e002e39f2276d179b09d1cc18",
+  "command": [
+    "/opt/homebrew/bin/tamarin-prover",
+    "-D=ATOMIC_POLICY",
+    "/Users/sammo/Downloads/Research/thesis_pqc_tls/pq_auth_negotiation/model/overlap_policy/runs/2026-09-26-final-parse/atomic/overlap_policy.spthy",
+    "+RTS",
+    "-N2",
+    "-M6G",
+    "-RTS"
+  ],
+  "flags": [
+    "ATOMIC_POLICY"
+  ],
+  "heuristic": "I",
+  "timeout_s": 20,
+  "parse_only": true,
+  "tool_sha256": "d6e6d38366501f51c2b417dab9fd1dbb1ac43f4b4dd701d9c152e3f7a2f1188f",
+  "status": "OK",
+  "returncode": 0,
+  "elapsed_s": 0.959,
+  "results": []
+}

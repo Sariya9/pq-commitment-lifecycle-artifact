@@ -1,0 +1,28 @@
+{
+  "source": "/Users/sammo/Downloads/Research/pq_auth_negotiation/verification_runs/2026-12-17-overlap-smaller-bound/overlap_noresume3.spthy",
+  "sha256": "779b4b4838a8f6d1e6cd412bdeb051c010b97d81386998cf55b8dbcda4837d43",
+  "command": [
+    "/opt/homebrew/bin/tamarin-prover",
+    "-D=ATOMIC_POLICY",
+    "-D=RESTORE_ON_ABORT",
+    "--prove=acceptance_time_policy",
+    "--heuristic=I",
+    "/Users/sammo/Downloads/Research/pq_auth_negotiation/verification_runs/2026-12-17-overlap-smaller-bound/runs-noresume3/restore/acceptance_time_policy/overlap_noresume3.spthy",
+    "+RTS",
+    "-N2",
+    "-M6G",
+    "-RTS"
+  ],
+  "flags": [
+    "ATOMIC_POLICY",
+    "RESTORE_ON_ABORT"
+  ],
+  "heuristic": "I",
+  "timeout_s": 600,
+  "parse_only": false,
+  "tool_sha256": "d6e6d38366501f51c2b417dab9fd1dbb1ac43f4b4dd701d9c152e3f7a2f1188f",
+  "status": "TIMEOUT",
+  "returncode": -9,
+  "elapsed_s": 600.104,
+  "results": []
+}

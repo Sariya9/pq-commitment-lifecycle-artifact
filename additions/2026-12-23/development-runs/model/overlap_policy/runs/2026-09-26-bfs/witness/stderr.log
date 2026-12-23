@@ -1,0 +1,22 @@
+maude tool: 'maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+[Theory OverlapPolicy] Theory loaded
+[Theory OverlapPolicy] Theory translated
+[Theory OverlapPolicy] Derivation checks started
+[Theory OverlapPolicy] Derivation checks ended
+[Theory OverlapPolicy] Theory closed
+searching for attacks at depth: 1
+[Saturating Sources] Step 1 (Max 1)
+[Saturating Sources] Saturation aborted, more than 1 iterations. (Limit can be change with -s=)
+searching for attacks at depth: 2
+searching for attacks at depth: 3
+searching for attacks at depth: 4
+searching for attacks at depth: 5
+searching for attacks at depth: 6
+searching for attacks at depth: 7
+searching for attacks at depth: 8
+searching for attacks at depth: 9
+searching for attacks at depth: 10
+searching for attacks at depth: 11
+searching for attacks at depth: 12

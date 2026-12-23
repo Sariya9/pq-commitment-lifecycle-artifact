@@ -1,0 +1,3 @@
+atomic acceptance_time_policy TIMEOUT None 600.157s
+atomic start_time_policy WELLFORMEDNESS_ERROR VERIFIED 281.42s
+atomic abort_does_not_erase WELLFORMEDNESS_ERROR VERIFIED 0.981s

@@ -1,0 +1,1 @@
+/opt/homebrew/bin/tamarin-prover -D=ATOMIC_POLICY --prove=acceptance_time_policy --heuristic=I /Users/sammo/Downloads/Research/pq_auth_negotiation/verification_runs/2026-12-17-overlap-smaller-bound/runs/atomic/acceptance_time_policy/overlap_small.spthy +RTS -N2 -M6G -RTS

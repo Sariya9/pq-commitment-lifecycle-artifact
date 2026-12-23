@@ -1,0 +1,1 @@
+/opt/homebrew/bin/tamarin-prover -D=ATOMIC_POLICY -D=RESTORE_ON_ABORT --prove=abort_erases_other_connection --heuristic=I /Users/sammo/Downloads/Research/pq_auth_negotiation/verification_runs/2026-12-17-overlap-smaller-bound/runs/restore/abort_erases_other_connection/overlap_small.spthy +RTS -N2 -M6G -RTS

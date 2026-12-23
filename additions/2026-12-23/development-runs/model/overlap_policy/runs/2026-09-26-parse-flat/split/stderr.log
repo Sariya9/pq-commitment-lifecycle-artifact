@@ -1,0 +1,8 @@
+maude tool: 'maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+[Theory OverlapPolicy] Theory loaded
+[Theory OverlapPolicy] Theory translated
+[Theory OverlapPolicy] Derivation checks started
+[Theory OverlapPolicy] Derivation checks ended
+[Theory OverlapPolicy] Theory closed

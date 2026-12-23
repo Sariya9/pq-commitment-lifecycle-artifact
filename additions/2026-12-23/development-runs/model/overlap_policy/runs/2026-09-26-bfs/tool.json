@@ -1,0 +1,5 @@
+{
+  "actual_tool": "/opt/homebrew/bin/tamarin-prover",
+  "sha256": "d6e6d38366501f51c2b417dab9fd1dbb1ac43f4b4dd701d9c152e3f7a2f1188f",
+  "note": "run_model tool hash refers to the retained wrapper"
+}

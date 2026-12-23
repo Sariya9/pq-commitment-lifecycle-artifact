@@ -1,0 +1,1 @@
+/opt/homebrew/bin/tamarin-prover -D=ATOMIC_POLICY --prove=abort_does_not_erase --heuristic=I /Users/sammo/Downloads/Research/pq_auth_negotiation/verification_runs/2026-12-17-overlap-smaller-bound/runs/atomic/abort_does_not_erase/overlap_small.spthy +RTS -N2 -M6G -RTS

@@ -1,0 +1,77 @@
+{
+  "queries": [
+    "acceptance_time_policy",
+    "resumed_acceptance_time_policy",
+    "start_time_policy",
+    "abort_does_not_erase",
+    "full_acceptance_reachable",
+    "resume_reachable",
+    "checked_then_commit_then_classical",
+    "ticket_delivered_after_commit",
+    "abort_erases_other_connection"
+  ],
+  "cases": {
+    "start": [
+      [
+        "START_POLICY"
+      ],
+      [
+        "FALSIFIED",
+        "FALSIFIED",
+        "VERIFIED",
+        "VERIFIED",
+        "VERIFIED",
+        "VERIFIED",
+        "VERIFIED",
+        "VERIFIED",
+        "FALSIFIED"
+      ]
+    ],
+    "split": [
+      [
+        "SPLIT_POLICY"
+      ],
+      [
+        "FALSIFIED",
+        "FALSIFIED",
+        "VERIFIED",
+        "VERIFIED",
+        "VERIFIED",
+        "VERIFIED",
+        "VERIFIED",
+        "VERIFIED",
+        "FALSIFIED"
+      ]
+    ],
+    "atomic": [
+      [],
+      [
+        "VERIFIED",
+        "VERIFIED",
+        "VERIFIED",
+        "VERIFIED",
+        "VERIFIED",
+        "VERIFIED",
+        "FALSIFIED",
+        "VERIFIED",
+        "FALSIFIED"
+      ]
+    ],
+    "restore-abort": [
+      [
+        "RESTORE_ON_ABORT"
+      ],
+      [
+        "FALSIFIED",
+        "FALSIFIED",
+        "FALSIFIED",
+        "FALSIFIED",
+        "VERIFIED",
+        "VERIFIED",
+        "VERIFIED",
+        "VERIFIED",
+        "VERIFIED"
+      ]
+    ]
+  }
+}

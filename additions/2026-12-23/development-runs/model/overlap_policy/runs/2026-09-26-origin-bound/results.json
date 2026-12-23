@@ -1,0 +1,34 @@
+[
+  {
+    "case": "split",
+    "query": "checked_then_commit_then_classical",
+    "expected": "VERIFIED",
+    "result": {
+      "source": "/Users/sammo/Downloads/Research/thesis_pqc_tls/pq_auth_negotiation/model/overlap_policy/overlap_policy.spthy",
+      "sha256": "c74eff297824b30e4fa1ccc62f1029ac0ba37a8f56417e1a2c32a091f9f05372",
+      "command": [
+        "/opt/homebrew/bin/tamarin-prover",
+        "-D=SPLIT_POLICY",
+        "--prove=checked_then_commit_then_classical",
+        "--heuristic=I",
+        "/Users/sammo/Downloads/Research/thesis_pqc_tls/pq_auth_negotiation/model/overlap_policy/runs/2026-09-26-origin-bound/split/checked_then_commit_then_classical/overlap_policy.spthy",
+        "+RTS",
+        "-N2",
+        "-M6G",
+        "-RTS"
+      ],
+      "flags": [
+        "SPLIT_POLICY"
+      ],
+      "heuristic": "I",
+      "timeout_s": 40.0,
+      "parse_only": false,
+      "tool_sha256": "d6e6d38366501f51c2b417dab9fd1dbb1ac43f4b4dd701d9c152e3f7a2f1188f",
+      "status": "TIMEOUT",
+      "returncode": -9,
+      "elapsed_s": 40.047,
+      "results": []
+    },
+    "expectation_met": false
+  }
+]

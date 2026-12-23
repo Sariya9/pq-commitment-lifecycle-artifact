@@ -1,0 +1,47 @@
+{
+  "source_sha256": "3965822592d78da1e255faf6b0d2c7b81c2ab0e288fb681466090c17a32f3a69",
+  "fixtures": {
+    "server.key": "dfab01cea9d6ffce405ef9cb4e1753e3507ab611477473361660ac589c021587",
+    "ca.crt": "275b14580cdbcdcc7ee357c50b355c22d784a90d75b74bb4b7a6b1074f00a07f",
+    "server.crt": "bf1b5f39b497d97d1d2796768b3e14120ba6225ae7da2ade3b02c66bc21c9f54"
+  },
+  "compile_command": [
+    "/usr/bin/cc",
+    "-std=c11",
+    "-O1",
+    "-Wall",
+    "-Wextra",
+    "-o",
+    "/Users/sammo/Downloads/Research/thesis_pqc_tls/pq_auth_negotiation/experiments/overlap_state/runs/2026-09-26-state-probe/overlap_state",
+    "/Users/sammo/Downloads/Research/thesis_pqc_tls/pq_auth_negotiation/experiments/overlap_state/runs/2026-09-26-state-probe/overlap_state.c",
+    "-I/opt/homebrew/opt/openssl@3.6/include",
+    "-L/opt/homebrew/opt/openssl@3.6/lib",
+    "-Wl,-rpath,/opt/homebrew/opt/openssl@3.6/lib",
+    "-lssl",
+    "-lcrypto"
+  ],
+  "run_command": [
+    "/Users/sammo/Downloads/Research/thesis_pqc_tls/pq_auth_negotiation/experiments/overlap_state/runs/2026-09-26-state-probe/overlap_state",
+    "/Users/sammo/Downloads/Research/thesis_pqc_tls/pq_auth_negotiation/experiments/overlap_state/runs/2026-09-26-state-probe/fixtures/server.crt",
+    "/Users/sammo/Downloads/Research/thesis_pqc_tls/pq_auth_negotiation/experiments/overlap_state/runs/2026-09-26-state-probe/fixtures/server.key",
+    "/Users/sammo/Downloads/Research/thesis_pqc_tls/pq_auth_negotiation/experiments/overlap_state/runs/2026-09-26-state-probe/fixtures/ca.crt"
+  ],
+  "platform": "macOS-27.0-arm64-arm-64bit-Mach-O",
+  "expected": [
+    {
+      "preserve": 86400,
+      "restore": 0
+    },
+    {
+      "preserve": 0,
+      "restore": 0
+    },
+    {
+      "preserve": 0,
+      "restore": 0
+    }
+  ],
+  "compile_exit": 0,
+  "elapsed_s": 0.612,
+  "run_exit": 2
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "case": "atomic",
+    "query": "acceptance_time_policy",
+    "status": "TIMEOUT",
+    "verdict": null,
+    "steps": null,
+    "elapsed_s": 600.115
+  },
+  {
+    "case": "restore",
+    "query": "acceptance_time_policy",
+    "status": "TIMEOUT",
+    "verdict": null,
+    "steps": null,
+    "elapsed_s": 600.104
+  },
+  {
+    "case": "split",
+    "query": "acceptance_time_policy",
+    "status": "TIMEOUT",
+    "verdict": null,
+    "steps": null,
+    "elapsed_s": 600.106
+  }
+]

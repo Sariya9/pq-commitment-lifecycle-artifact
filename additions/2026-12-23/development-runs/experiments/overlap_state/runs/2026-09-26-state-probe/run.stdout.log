@@ -1,0 +1,5 @@
+OpenSSL runtime: OpenSSL 3.6.3 9 Jun 2026
+
+CASE B commits, A cancelled
+  pause probe: state=TLSv1.3 read server certificate verify code=43 cv=1 finished=0 done=0 failed=0 verify=0
+  pause probe: state=SSL negotiation finished successfully code=1 cv=1 finished=1 done=1 failed=0 verify=0

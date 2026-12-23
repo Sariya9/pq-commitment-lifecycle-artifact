@@ -1,0 +1,331 @@
+theory OverlapPolicySmall
+
+begin
+
+// Function signature and definition of the equational theory E
+
+functions: fst/1, h/1, mac/2, pair/2, pk/1, sign/2, snd/1, true/0,
+           verify/3
+equations:
+    fst(<x.1, x.2>) = x.1,
+    snd(<x.1, x.2>) = x.2,
+    verify(sign(x.1, x.2), x.1, pk(x.2)) = true
+
+rule (modulo E) Setup:
+   [ Fr( ~pq ), Fr( ~cl ) ]
+  --[ SetupOnce( ) ]->
+   [
+   Cache( 'none' ), Slot( 'a' ), Slot( 'b' ), !Key( 'pq', ~pq ),
+   !Key( 'classical', ~cl ), !Trust( 'pq', pk(~pq) ),
+   !Trust( 'classical', pk(~cl) ), Out( <pk(~pq), pk(~cl)> ),
+   !Allowed( 'none', 'pq' ), !Allowed( 'none', 'classical' ),
+   !Allowed( 'pq', 'pq' ), !Final( 'unchecked', 'none', 'pq' ),
+   !Final( 'unchecked', 'none', 'classical' ),
+   !Final( 'unchecked', 'pq', 'pq' ),
+   !Final( 'unchecked', 'pq', 'classical' ),
+   !Final( 'current', 'none', 'pq' ),
+   !Final( 'current', 'none', 'classical' ), !Final( 'current', 'pq', 'pq' )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+restriction once:
+  "∀ #i #j. ((SetupOnce( ) @ #i) ∧ (SetupOnce( ) @ #j)) ⇒ (#i = #j)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ #i #j. ((SetupOnce( ) @ #i) ∧ (SetupOnce( ) @ #j)) ⇒ (#i = #j)"
+  */
+
+restriction equality:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  */
+
+rule (modulo E) ConfigureAtomic:
+   [ ] --> [ !CheckView( 'current' ), !FinalMode( 'current' ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) StartFull:
+   [ Slot( slot ), Cache( state ), Fr( ~n ), Fr( ~hs ) ]
+  --[ Started( ~n, 'full', state ) ]->
+   [
+   Cache( state ), Waiting( ~n, 'full', state, ~hs ), !Channel( ~n, ~hs ),
+   Out( <'full', ~n> )
+   ]
+
+  // loop breaker: [1]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) ServerFull:
+   [ In( <'full', n> ), !Key( cls, sk ), !Channel( n, hs ) ]
+  --[ ServerResponse( n, 'full', cls ) ]->
+   [
+   Out( <'full-response', n, cls, sign(<'cv', n, cls>, sk), 
+         mac(<'finished', n, 'full', cls>, hs)>
+   )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) ReceiveFull:
+   [
+   Waiting( n, 'full', start, hs ), !Trust( cls, pk ),
+   In( <'full-response', n, cls, sig, fin> )
+   ]
+  --[
+  Eq( verify(sig, <'cv', n, cls>, pk), true ),
+  ResponseChecked( n, 'full', cls )
+  ]->
+   [ NeedCheck( n, 'full', cls, start, hs, fin ) ]
+
+  /*
+  rule (modulo AC) ReceiveFull:
+     [
+     Waiting( n, 'full', start, hs ), !Trust( cls, pk ),
+     In( <'full-response', n, cls, sig, fin> )
+     ]
+    --[ Eq( z, true ), ResponseChecked( n, 'full', cls ) ]->
+     [ NeedCheck( n, 'full', cls, start, hs, fin ) ]
+    variants (modulo AC)
+    1. cls   = cls.17
+       n     = n.20
+       pk    = pk.21
+       sig   = sig.22
+       z     = verify(sig.22, <'cv', n.20, cls.17>, pk.21)
+    
+    2. cls   = cls.26
+       n     = n.29
+       pk    = pk(x.50)
+       sig   = sign(<'cv', n.29, cls.26>, x.50)
+       z     = true
+  */
+
+rule (modulo E) CheckAtStart:
+   [
+   NeedCheck( n, mode, cls, start, hs, fin ), !CheckView( 'start' ),
+   !Allowed( start, cls )
+   ]
+  --[ PolicyChecked( n, mode, cls, start ) ]->
+   [ Ready( n, mode, cls, start, hs, fin ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) CheckCurrent:
+   [
+   NeedCheck( n, mode, cls, start, hs, fin ), !CheckView( 'current' ),
+   Cache( current ), !Allowed( current, cls )
+   ]
+  --[ PolicyChecked( n, mode, cls, current ) ]->
+   [ Cache( current ), Ready( n, mode, cls, start, hs, fin ) ]
+
+  // loop breaker: [2]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) AcceptClassical:
+   [
+   Ready( n, mode, 'classical', start, hs, fin ), Cache( current ),
+   !FinalMode( f ), !Final( f, current, 'classical' )
+   ]
+  --[
+  Eq( fin, mac(<'finished', n, mode, 'classical'>, hs) ),
+  Accepted( n, mode, 'classical' ), AtAcceptance( n, current )
+  ]->
+   [ Cache( current ), TicketPending( n, 'classical', mode ) ]
+
+  // loop breaker: [1]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) AcceptPQFull:
+   [
+   Ready( n, 'full', 'pq', start, hs, fin ), Cache( current ),
+   !FinalMode( f ), !Final( f, current, 'pq' )
+   ]
+  --[
+  Eq( fin, mac(<'finished', n, 'full', 'pq'>, hs) ),
+  Accepted( n, 'full', 'pq' ), AtAcceptance( n, current ), Installed( n )
+  ]->
+   [ Cache( 'pq' ), TicketPending( n, 'pq', 'full' ) ]
+
+  // loop breaker: [1]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Abort:
+   [
+   Ready( n, mode, cls, start, hs, fin ), Cache( current ),
+   In( <'cancel', n> )
+   ]
+  --[ Aborted( n, current, current ) ]->
+   [ Cache( current ) ]
+
+  // loop breaker: [1]
+  /* has exactly the trivial AC variant */
+
+lemma acceptance_time_policy [use_induction]:
+  all-traces
+  "∀ n m #i #j.
+    (((Installed( n ) @ #i) ∧ (Accepted( m, 'full', 'classical' ) @ #j)) ∧
+     (#i < #j)) ⇒
+    (⊥)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ n m #i #j.
+  (Installed( n ) @ #i) ∧ (Accepted( m, 'full', 'classical' ) @ #j)
+ ∧
+  #i < #j"
+*/
+by sorry
+
+lemma start_time_policy [use_induction]:
+  all-traces
+  "∀ n m mode #i #j #k.
+    (((((Installed( n ) @ #i) ∧ (Started( m, mode, 'pq' ) @ #j)) ∧
+       (Accepted( m, mode, 'classical' ) @ #k)) ∧
+      (#i < #j)) ∧
+     (#j < #k)) ⇒
+    (⊥)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ n m mode #i #j #k.
+  (Installed( n ) @ #i) ∧
+  (Started( m, mode, 'pq' ) @ #j) ∧
+  (Accepted( m, mode, 'classical' ) @ #k)
+ ∧
+  (#i < #j) ∧ (#j < #k)"
+*/
+by sorry
+
+lemma abort_does_not_erase:
+  all-traces
+  "∀ n before after #i.
+    (Aborted( n, before, after ) @ #i) ⇒ (before = after)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ n before after #i.
+  (Aborted( n, before, after ) @ #i) ∧ ¬(before = after)"
+*/
+by sorry
+
+lemma full_acceptance_reachable:
+  exists-trace "∃ n #i. Accepted( n, 'full', 'pq' ) @ #i"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ n #i. (Accepted( n, 'full', 'pq' ) @ #i)"
+*/
+simplify
+solve( Accepted( n, 'full', 'pq' ) @ #i )
+  case AcceptPQFull
+  solve( Ready( n, 'full', 'pq', start, hs,
+                mac(<'finished', n, 'full', 'pq'>, hs)
+         ) ▶₀ #i )
+    case CheckCurrent_case_1
+    solve( !FinalMode( f ) ▶₂ #i )
+      case ConfigureAtomic
+      solve( !Final( 'current', current, 'pq' ) ▶₃ #i )
+        case Setup_case_1
+        solve( Cache( 'none' ) ▶₁ #i )
+          case CheckCurrent_case_1
+          solve( !KU( sign(<'cv', ~n, 'pq'>, ~pq) ) @ #vk.7 )
+            case ServerFull
+            solve( Cache( 'none' ) ▶₂ #vr )
+              case CheckCurrent_case_1
+              solve( Cache( start ) ▶₁ #vr.4 )
+                case Setup
+                solve( !KU( sign(<'cv', ~n.1, 'pq'>, ~pq) ) @ #vk.16 )
+                  case ServerFull
+                  solve( Cache( 'none' ) ▶₂ #vr.11 )
+                    case StartFull_case_2
+                    solve( Cache( 'none' ) ▶₁ #vr.14 )
+                      case StartFull
+                      solve( !KU( ~n ) @ #vk.10 )
+                        case StartFull
+                        solve( !KU( ~n.1 ) @ #vk.17 )
+                          case StartFull
+                          solve( !KU( mac(<'finished', ~n, 'full', 'pq'>, ~hs) ) @ #vk.15 )
+                            case ServerFull
+                            SOLVED // trace found
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma checked_then_commit_then_classical:
+  exists-trace
+  "∃ n m #i #j #k.
+    ((((PolicyChecked( n, 'full', 'classical', 'none' ) @ #i) ∧
+       (Installed( m ) @ #j)) ∧
+      (Accepted( n, 'full', 'classical' ) @ #k)) ∧
+     (#i < #j)) ∧
+    (#j < #k)"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ n m #i #j #k.
+  (PolicyChecked( n, 'full', 'classical', 'none' ) @ #i) ∧
+  (Installed( m ) @ #j) ∧
+  (Accepted( n, 'full', 'classical' ) @ #k)
+ ∧
+  (#i < #j) ∧ (#j < #k)"
+*/
+by sorry
+
+lemma abort_erases_other_connection:
+  exists-trace
+  "∃ n m #i #j #k.
+    ((((Started( n, 'full', 'none' ) @ #i) ∧ (Installed( m ) @ #j)) ∧
+      (Aborted( n, 'pq', 'none' ) @ #k)) ∧
+     (#i < #j)) ∧
+    (#j < #k)"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ n m #i #j #k.
+  (Started( n, 'full', 'none' ) @ #i) ∧
+  (Installed( m ) @ #j) ∧
+  (Aborted( n, 'pq', 'none' ) @ #k)
+ ∧
+  (#i < #j) ∧ (#j < #k)"
+*/
+by sorry
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.12.0
+Maude version 3.5.1
+Git revision: UNKNOWN, branch: UNKNOWN
+Compiled at: 2026-03-08 09:49:47.765662 UTC
+*/
+
+end
+
+==============================================================================
+summary of summaries:
+
+analyzed: /Users/sammo/Downloads/Research/pq_auth_negotiation/verification_runs/2026-12-17-overlap-smaller-bound/runs/atomic/full_acceptance_reachable/overlap_small.spthy
+
+  processing time: 42.72s
+  
+  acceptance_time_policy (all-traces): analysis incomplete (1 steps)
+  start_time_policy (all-traces): analysis incomplete (1 steps)
+  abort_does_not_erase (all-traces): analysis incomplete (1 steps)
+  full_acceptance_reachable (exists-trace): verified (16 steps)
+  checked_then_commit_then_classical (exists-trace): analysis incomplete (1 steps)
+  abort_erases_other_connection (exists-trace): analysis incomplete (1 steps)
+
+==============================================================================

@@ -1,0 +1,6 @@
+maude tool: 'maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+"/Users/sammo/Downloads/Research/thesis_pqc_tls/pq_auth_negotiation/model/overlap_policy/runs/2026-09-26-parse/start/overlap_policy.spthy" (line 36, column 1):
+unexpected "#"
+expecting "heuristic", "tactic", "builtins", "options", "functions", "function", "equations", "macros", "restriction", "axiom", "test", "lemma", "rule", letter, top-level process, "let", "equivLemma", "diffEquivLemma", predicate block, export block, "#ifdef", "#define", "#include" or "end"

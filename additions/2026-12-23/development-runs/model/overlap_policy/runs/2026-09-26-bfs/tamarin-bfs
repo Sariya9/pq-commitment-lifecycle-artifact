@@ -1,0 +1,2 @@
+#!/bin/sh
+exec /opt/homebrew/bin/tamarin-prover --stop-on-trace=BFS --saturation=1 "$@"
